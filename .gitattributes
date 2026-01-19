@@ -1,0 +1,64 @@
+# Git attributes for line endings and language detection
+
+# Auto detect text files and normalize line endings
+* text=auto
+
+# Python files
+*.py text eol=lf
+
+# Config files
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
+*.cfg text eol=lf
+
+# Shell scripts
+*.sh text eol=lf
+*.bash text eol=lf
+
+# Windows scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Documentation
+*.md text eol=lf
+*.txt text eol=lf
+*.rst text eol=lf
+
+# Binary files
+*.pkl binary
+*.pth binary
+*.pt binary
+*.h5 binary
+*.onnx binary
+*.tflite binary
+
+# Images
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.bmp binary
+*.ico binary
+
+# Videos
+*.mp4 binary
+*.avi binary
+*.mov binary
+*.mkv binary
+
+# Compressed files
+*.zip binary
+*.tar binary
+*.gz binary
+*.7z binary
+
+# Language statistics (exclude from diff and language detection)
+*.pkl linguist-generated=true
+*.pth linguist-generated=true
+logs/* linguist-documentation
+output/* linguist-documentation
+temp/* linguist-documentation

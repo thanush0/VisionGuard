@@ -1,0 +1,205 @@
+# ============================================================================
+# Computer Vision System - Configuration File
+# ============================================================================
+# This file contains all configurable parameters for the system.
+# Modify these values according to your environment and requirements.
+# ============================================================================
+
+# Project paths (relative to project root)
+paths:
+  dataset: "dataset"
+  models: "models"
+  logs: "logs"
+  output: "output"
+  temp: "temp"
+  
+  # Pre-trained models
+  yolo_model: "yolo11n.pt"
+  facenet_weights: "vggface2"  # Options: vggface2, casia-webface
+  
+  # Trained models
+  face_classifier: "models/face_classifier.pkl"
+  label_encoder: "models/label_encoder.pkl"
+  action_model: "models/action_lstm.pth"
+  
+  # Image enhancement models
+  enhancement_models: "image_enhance/Models"
+
+# Camera settings
+camera:
+  device_id: 0  # 0 for default camera, 1 for external, -1 for video file
+  video_file: null  # Set path to video file if device_id is -1
+  width: 640
+  height: 480
+  fps: 30
+  buffer_size: 1  # Reduce latency
+  skip_frames: 1  # Process every Nth frame (1 = no skipping)
+  display_fps: true
+
+# Face detection settings
+face_detection:
+  min_face_size: 40  # Minimum face dimension in pixels
+  confidence_threshold: 0.5  # YOLO detection confidence
+  max_faces: 10  # Maximum faces to process per frame
+  image_size: 160  # FaceNet input size
+
+# Face recognition settings
+face_recognition:
+  confidence_threshold: 0.70  # Minimum confidence for recognition
+  unknown_threshold: 0.60  # Below this, mark as "Unknown"
+  max_distance: 1.0  # Maximum embedding distance for match
+  use_gpu: true  # Use GPU if available
+
+# SVM classifier settings
+svm:
+  kernel: "linear"  # Options: linear, rbf, poly
+  probability: true
+  C: 1.0
+  gamma: "scale"
+
+# Pose estimation settings
+pose_estimation:
+  enabled: true
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+  model_complexity: 1  # 0=lite, 1=full, 2=heavy
+  smooth_landmarks: true
+  enable_segmentation: false
+
+# Action recognition settings
+action_recognition:
+  enabled: true
+  mode: "ml"  # Options: rule_based, ml, hybrid
+  sequence_length: 30  # Number of frames for temporal modeling
+  confidence_threshold: 0.6
+  classes:
+    - "Standing"
+    - "Sitting"
+    - "Walking"
+    - "Waving"
+    - "Running"
+    - "Jumping"
+    - "Unknown"
+  
+  # LSTM model parameters
+  lstm:
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.3
+    bidirectional: true
+
+# Training settings
+training:
+  test_size: 0.3
+  random_state: 42
+  validation_split: 0.2
+  batch_size: 32
+  epochs: 100
+  learning_rate: 0.001
+  early_stopping_patience: 10
+  
+  # Data augmentation
+  augmentation:
+    enabled: true
+    rotation_range: 10
+    width_shift: 0.1
+    height_shift: 0.1
+    brightness_range: [0.8, 1.2]
+    horizontal_flip: true
+
+# Data collection settings
+data_collection:
+  samples_per_person: 100
+  save_interval: 10  # Save every Nth frame
+  auto_capture: true
+  preview_window: true
+
+# Performance optimization
+performance:
+  use_gpu: true
+  gpu_device: 0
+  num_threads: 4
+  enable_tensorrt: false
+  enable_onnx: false
+  batch_inference: false
+  
+# Multi-person tracking
+tracking:
+  enabled: true
+  max_age: 30  # Maximum frames to keep track without detection
+  min_hits: 3  # Minimum detections before confirmed track
+  iou_threshold: 0.3
+  
+# Logging configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  console_output: true
+  file_output: true
+  log_file: "logs/app.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+
+# Security and privacy
+security:
+  enable_privacy_mode: false  # Blur faces in recordings
+  store_embeddings_only: true  # Don't store raw images
+  encrypt_embeddings: false
+  require_consent: true
+  data_retention_days: 90
+  anonymize_logs: true
+
+# Image enhancement settings
+enhancement:
+  enabled: false
+  model: "RealESRGAN_x4"  # Options: RealESRGAN_x2, x4, x8
+  scale: 4
+  tile_size: 0  # 0 for auto
+  gpu_id: 0
+
+# API settings (for future web API)
+api:
+  enabled: false
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  cors_origins: ["*"]
+
+# Database settings (for future scalability)
+database:
+  enabled: false
+  type: "sqlite"  # Options: sqlite, postgresql, mongodb
+  path: "data/faces.db"
+  host: "localhost"
+  port: 5432
+  username: null
+  password: null
+  database_name: "face_recognition"
+
+# Monitoring and metrics
+monitoring:
+  enabled: true
+  display_metrics: true
+  save_metrics: true
+  metrics_file: "logs/metrics.json"
+  track_fps: true
+  track_latency: true
+  track_accuracy: true
+
+# Development settings
+development:
+  debug_mode: false
+  show_debug_windows: false
+  save_debug_frames: false
+  profiling_enabled: false
+  verbose: false
+
+# Notifications (for future alerting)
+notifications:
+  enabled: false
+  unknown_person_alert: false
+  low_confidence_alert: false
+  system_error_alert: true
+  email_notifications: false
+  webhook_url: null
